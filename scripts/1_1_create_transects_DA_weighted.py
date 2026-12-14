@@ -9,6 +9,8 @@ from shapely.ops import linemerge
 from shapely.validation import make_valid
 from pyproj import CRS
 
+STREAMS_GPKG = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tekison\streams_1km2.gpkg"
+OUT_PATH = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tekison\transects.gpkg"
 
 # ---------------------------
 # Helpers
@@ -246,12 +248,12 @@ def create_transects(
 
 
 if __name__ == "__main__":
-    streams_gpkg = r"C:\L\Lichen\Lichen - Documents\Projects\20260003_Owens-Snipe Assessment (UCSWCD)\07_GIS\1_Analysis\Stream Network Analysis\Streams\1m_test\streams_0p75km2.gpkg"
+    streams_gpkg = STREAMS_GPKG
     input_layer = None
     spacing = 100 # in meters, regardless of source CRS units
     window = 1000.0
 
-    out_path = r"C:\L\Lichen\Lichen - Documents\Projects\20260003_Owens-Snipe Assessment (UCSWCD)\07_GIS\1_Analysis\Stream Network Analysis\REM\transects.gpkg"
+    out_path = OUT_PATH
     create_transects(
         input_gpkg=streams_gpkg,
         output_gpkg=out_path,

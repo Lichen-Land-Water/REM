@@ -9,6 +9,9 @@ from shapely.ops import linemerge
 from shapely.validation import make_valid
 from pyproj import CRS
 
+STREAMS_GPKG = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tekison\streams_1km2.gpkg"
+OUT_PATH = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tekison\transects.gpkg"
+
 # ---------------------------
 # Helpers
 # ---------------------------
@@ -271,13 +274,13 @@ def create_bendy_transects_smooth(
 
 
 if __name__ == "__main__":
-    streams_gpkg = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\Streams\streams_3km2.gpkg"
+    streams_gpkg = STREAMS_GPKG
     input_layer = None 
     spacing = 100 # meters, regardless of CRS units
     transect_length = 300
     window = 500.0
 
-    out_path = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\Working\transects.gpkg"
+    out_path = OUT_PATH
     create_bendy_transects_smooth(
         input_gpkg=streams_gpkg,
         output_gpkg=out_path,

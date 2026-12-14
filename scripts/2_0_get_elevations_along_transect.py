@@ -21,6 +21,8 @@ from shapely.ops import linemerge
 from sklearn.cluster import KMeans
 import os
 
+TRANSECTS = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tarpiscan\transects.gpkg"
+DEM = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\0_Data_In\Public\tarpiscan_merge.tif"
 
 # -----------------------------------------------------------------------------
 # Helpers
@@ -298,8 +300,8 @@ def extract_median_points(
 # Entrypoint
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
-    default_transect_gpkg = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\Working\transects.gpkg"
-    default_dem_path = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\USGS1m_DEM\USGS_3ft_DEM.tif"
+    default_transect_gpkg = TRANSECTS
+    default_dem_path = DEM
     default_output_gpkg = os.path.join(os.path.dirname(default_transect_gpkg), "min_elev_points.gpkg")
 
     extract_elevations_along_transect(

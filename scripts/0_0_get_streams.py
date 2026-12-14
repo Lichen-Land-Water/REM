@@ -21,6 +21,8 @@ IN_TO_CM = 2.54
 MM_TO_IN = 1.0 / 25.4
 FT_TO_M = 0.3048
 
+DEM_PATH = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\0_Data_In\Public\CentralWildfire_3DEP\Tekison_WA_CentralWildfire_ft.tif"
+OUT_DIR = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tekison"
 
 # -----------------------------------------------------------------------------
 # Raster CRS and unit helpers
@@ -807,9 +809,9 @@ def get_streams(
 
 
 if __name__ == "__main__":
-    dem = r"C:\L\Lichen\Lichen - Documents\Projects\20260003_Owens-Snipe Assessment (UCSWCD)\07_GIS\0_Data_In\Public\LiDAR\USGS3ft_proj_2020-2021_road_crossing_conditioned_merged.tif"
+    dem = DEM_PATH
     threshold_km2 = 1
-    output_dir = r"C:\L\Lichen\Lichen - Documents\Projects\20260003_Owens-Snipe Assessment (UCSWCD)\07_GIS\1_Analysis\Stream Network Analysis\Streams\1m_test"
+    output_dir = OUT_DIR
 
     get_streams(
         dem=dem,

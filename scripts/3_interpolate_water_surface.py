@@ -12,6 +12,9 @@ import math
 import sys
 from osgeo import ogr, gdal
 
+DEM = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\0_Data_In\Public\tarpiscan_merge.tif"
+POINTS = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\Tekison Creek\08_GIS\1_Analysis\REM\tarpiscan\min_elev_points.gpkg"
+
 def interpolate_water_surface(
     gpkg_path: str,
     out_path: str,
@@ -209,8 +212,8 @@ def difference_rasters(raster_path1: str, raster_path2: str, output_path: str,
 
 if __name__ == "__main__":
 
-    dem = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\USGS1m_DEM\USGS_3ft_DEM.tif"
-    min_points_gpkg = r"C:\L\Lichen\Lichen - Documents\Marketing\Proposals\CTUIR Hidaway Creek\REM\Working\min_elev_points.gpkg"
+    dem = DEM
+    min_points_gpkg = POINTS
     output_dir = os.path.dirname(min_points_gpkg)
 
     # ──────────────── Configuration ────────────────────
